@@ -1,0 +1,840 @@
+/* ==========================================================================
+   CARWASHMAN — GLOBAL FULL-SITE MOBILE & TABLET RESPONSIVE SYSTEM
+   Loaded last in app/layout.tsx so every page (Home, Car Wash, Pricing,
+   Service Areas, Book, Track, My Services, Staff Portal, Admin Panel,
+   Help, Contact, Legal Docs, and 404) stays 100% responsive across
+   desktop, tablet, and mobile devices (320px to 1440px+).
+   ========================================================================== */
+
+/* 1. Safe Box & Overflow Protection Across All Pages */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+main,
+section,
+article,
+.paper-card,
+.admin-card,
+.admin-main {
+  min-width: 0;
+}
+
+p,
+li,
+td,
+th,
+a,
+span,
+strong,
+label {
+  overflow-wrap: break-word;
+}
+
+/* Global Checkbox / Radio & Hidden Input Safety */
+[hidden],
+input[hidden],
+.staff-upload-fallback input[type="file"] {
+  display: none !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  max-width: 18px !important;
+  padding: 0 !important;
+  margin: 0.12rem 0 0 !important;
+  flex: 0 0 18px !important;
+  accent-color: var(--action, #0c4a6e);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   2. TABLET & COMPACT LAPTOP BREAKPOINT (<= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .booking-layout,
+  .contact-layout,
+  .coverage-panel,
+  .subhero,
+  .wash-prep,
+  .studio-track,
+  .journey-layout,
+  .booking-questions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .booking-summary,
+  .studio-display,
+  .journey-intro {
+    position: static !important;
+  }
+
+  .admin-settings-grid,
+  .admin-two-col {
+    grid-template-columns: 1fr !important;
+  }
+
+  .highlights-grid,
+  .equipment-grid,
+  .addons-grid,
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Switch public navbar to hamburger cleanly at <= 860px so links never crowd */
+@media (max-width: 860px) {
+  .site-header .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    gap: 0.55rem;
+  }
+
+  .site-header .main-nav {
+    display: none;
+  }
+
+  .site-header .menu-button {
+    display: inline-grid;
+  }
+
+  .site-header .mobile-nav {
+    display: block;
+  }
+
+  .mobile-nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 0.96rem;
+  }
+}
+
+/* ==========================================================================
+   3. MOBILE BREAKPOINT (<= 640px) — ALL 17 PAGES
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Fluid Mobile Typography */
+  body {
+    font-size: 0.94rem;
+    line-height: 1.54;
+  }
+
+  .wrap {
+    width: calc(100% - 26px);
+  }
+
+  .studio-hero h1 {
+    font-size: clamp(1.9rem, 8.2vw, 2.7rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  h1,
+  .page-intro h1,
+  .subhero h1,
+  .admin-header h1,
+  .missing-page h1 {
+    font-size: clamp(1.58rem, 6.6vw, 2.15rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  h2,
+  .studio-section-heading h2,
+  .section-head h2,
+  .booking-form h2,
+  .booking-summary h2 {
+    font-size: clamp(1.26rem, 5.1vw, 1.62rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  h3,
+  .studio-chapter h3,
+  .plan-card h3 {
+    font-size: clamp(1.04rem, 4.1vw, 1.28rem) !important;
+    line-height: 1.28 !important;
+  }
+
+  .page-intro p,
+  .studio-hero p,
+  .studio-section-heading > p,
+  .section-head p {
+    font-size: 0.94rem !important;
+    line-height: 1.52 !important;
+  }
+
+  .highlight-value {
+    font-size: clamp(1.6rem, 6.6vw, 2.15rem) !important;
+  }
+
+  .plan-price {
+    font-size: clamp(1.32rem, 5.4vw, 1.72rem) !important;
+  }
+
+  .metric strong {
+    font-size: clamp(1.22rem, 5vw, 1.6rem) !important;
+  }
+
+  /* Prevent iOS Safari input focus auto-zoom & keep all fields 100% contained */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    max-width: 100%;
+  }
+
+  /* Public Header — Crisp Single-Line Mobile Bar */
+  .site-header .nav-inner {
+    min-height: 58px;
+    gap: 0.4rem;
+  }
+
+  .site-header .brand {
+    font-size: 1.08rem !important;
+    gap: 0.38rem !important;
+  }
+
+  .site-header .brand-mark {
+    width: 2rem !important;
+    height: 2rem !important;
+    border-radius: 8px !important;
+  }
+
+  .site-header .nav-actions {
+    gap: 0.32rem !important;
+  }
+
+  .site-header .nav-actions .button,
+  .site-header .nav-book {
+    white-space: nowrap !important;
+    padding: 0.42rem 0.68rem !important;
+    font-size: 0.78rem !important;
+    min-height: 36px !important;
+    border-radius: 8px !important;
+  }
+
+  .site-header .icon-button {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  /* Universal Mobile Buttons */
+  .button,
+  a.button {
+    font-size: 0.85rem;
+    line-height: 1.25;
+    padding: 0.54rem 0.9rem;
+    min-height: 42px;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .button-small,
+  a.button-small {
+    font-size: 0.79rem;
+    padding: 0.44rem 0.72rem;
+    min-height: 36px;
+    gap: 0.32rem;
+  }
+
+  .button svg,
+  a.button svg {
+    flex-shrink: 0;
+  }
+
+  /* Page Spacing & Card Padding */
+  .page-top {
+    padding-top: 0.75rem;
+  }
+
+  .page-intro {
+    padding: 0.55rem 0 1.1rem;
+  }
+
+  .studio-section {
+    padding-block: 2.15rem;
+  }
+
+  .section {
+    padding-top: 2.1rem;
+  }
+
+  .paper-card,
+  .booking-form,
+  .booking-summary,
+  .contact-card,
+  .contact-info,
+  .area-check,
+  .legal-doc,
+  .track-search,
+  .track-order,
+  .track-empty,
+  .my-service-card,
+  .my-services-auth {
+    padding: 1rem !important;
+  }
+
+  /* Home Page Sections */
+  .studio-hero-inner {
+    padding-block: 1.15rem 1.25rem;
+    gap: 1.1rem;
+  }
+
+  .hero-film-frame {
+    min-height: clamp(200px, 56vw, 310px);
+  }
+
+  .studio-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .studio-hero-actions .button {
+    flex: 1 1 140px;
+    min-height: 42px;
+    font-size: 0.85rem;
+  }
+
+  .service-jump,
+  .service-jump-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.35rem;
+    padding-block: 0.55rem;
+  }
+
+  .service-jump a {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.3rem;
+  }
+
+  .ride-choices {
+    gap: 0.42rem;
+  }
+
+  .ride-choice {
+    min-height: clamp(106px, 31vw, 155px);
+    padding: 0.5rem 0.38rem;
+  }
+
+  .ride-choice-copy strong {
+    font-size: clamp(0.84rem, 3.3vw, 1.1rem);
+  }
+
+  .studio-switcher {
+    gap: 0.42rem;
+  }
+
+  .studio-switcher button {
+    min-height: 38px;
+    padding: 0.4rem 0.72rem;
+    font-size: 0.82rem;
+  }
+
+  .studio-display {
+    height: clamp(245px, 75vw, 370px);
+  }
+
+  .gallery-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.42rem;
+    padding-bottom: 0.3rem;
+  }
+
+  .gallery-filters button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    min-height: 36px;
+    padding: 0.38rem 0.72rem;
+  }
+
+  .highlights-grid,
+  .equipment-grid,
+  .addons-grid,
+  .reviews-grid,
+  .plan-grid,
+  .wash-process-grid,
+  .process-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+  }
+
+  .highlight-card,
+  .equipment-card,
+  .addon-card,
+  .review-card {
+    padding: 1.05rem !important;
+  }
+
+  .verified-review-cta,
+  .service-detail-cta {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.85rem !important;
+    padding: 1.1rem !important;
+  }
+
+  .verified-review-cta .button,
+  .service-detail-cta .button {
+    width: 100%;
+  }
+
+  .journey-steps li {
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 0.65rem;
+  }
+
+  /* Vehicle Wash Subhero */
+  .subhero-copy {
+    padding: 1.25rem 1rem !important;
+  }
+
+  .subhero img {
+    height: 210px !important;
+  }
+
+  .subhero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .subhero-buttons .button {
+    flex: 1 1 140px;
+  }
+
+  /* Pricing & Service Areas */
+  .ride-size {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .ride-size button {
+    font-size: 0.82rem;
+    min-height: 36px;
+    padding: 0.38rem 0.72rem;
+  }
+
+  .area-list {
+    grid-template-columns: 1fr !important;
+    gap: 0.55rem;
+  }
+
+  .pin-checker form,
+  .track-search form {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.55rem !important;
+  }
+
+  .pin-checker form .button,
+  .track-search form .button {
+    width: 100%;
+  }
+
+  /* CRITICAL: Collapse ALL 2-column form rows to 1-column on mobile (<= 640px) */
+  .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Booking Page (/book/) */
+  .form-steps {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .form-steps > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.48rem;
+  }
+
+  .slot-grid button {
+    font-size: 0.8rem;
+    padding: 0.55rem 0.45rem;
+    min-height: 42px;
+  }
+
+  .addons-picker-grid,
+  .payment-mode-grid,
+  .upi-pay-box,
+  .staff-select-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .upi-qr-wrap {
+    justify-self: center !important;
+    margin-inline: auto;
+  }
+
+  .otp-verify-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+
+  .otp-verify-row .button {
+    width: 100%;
+    align-self: stretch !important;
+  }
+
+  .booking-form-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .booking-form-footer .button {
+    flex: 1 1 130px;
+  }
+
+  /* Track Visit (/track/) & My Services (/my-services/) */
+  .track-heading,
+  .track-review-banner,
+  .track-review-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+  }
+
+  .track-review-banner .button,
+  .track-review-row .button {
+    width: 100%;
+  }
+
+  .my-services-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem;
+  }
+
+  .my-service-right {
+    width: 100%;
+    align-items: stretch !important;
+    text-align: left !important;
+  }
+
+  .my-service-btn-stack {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.45rem !important;
+    width: 100%;
+  }
+
+  .my-service-btn-stack .button {
+    flex: 1 1 130px;
+  }
+
+  .my-services-auth-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .my-services-auth-actions .button {
+    width: 100%;
+  }
+
+  /* Staff Portal (/staff/) */
+  .staff-portal-navbar {
+    top: 60px;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .staff-portal-wrap .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem;
+  }
+
+  .staff-settlement-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem;
+  }
+
+  .before-after-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem;
+  }
+
+  .staff-sop-upsell-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .staff-sop-upsell-row select,
+  .staff-sop-upsell-row .button {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Admin Panel (/admin/) */
+  .admin-login-card {
+    padding: 1.25rem 1.05rem !important;
+  }
+
+  .admin-main {
+    padding: 0.85rem !important;
+  }
+
+  .admin-header-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .admin-header-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .metrics-grid,
+  .metrics-grid-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.55rem !important;
+  }
+
+  .admin-rate-grid,
+  .admin-settings-grid,
+  .inline-settings,
+  .detail-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .filter-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.55rem !important;
+  }
+
+  .filter-row > label,
+  .filter-row .admin-search {
+    width: 100% !important;
+    flex: none !important;
+  }
+
+  .admin-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+
+  .admin-table {
+    min-width: 680px;
+    font-size: 0.82rem;
+  }
+
+  .admin-review-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.45rem;
+  }
+
+  /* Help, Contact & Legal Pages */
+  .faq-list summary {
+    font-size: 0.94rem;
+    padding: 0.82rem 0.9rem;
+    min-height: 46px;
+  }
+
+  .legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .legal-nav a {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .contact-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .contact-quick-links .button {
+    flex: 1 1 140px;
+  }
+
+  /* Modals & Floating Support Dock */
+  .cwm-modal-card {
+    padding: 1.1rem !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+
+  .wa-booking-popover {
+    width: min(320px, calc(100vw - 1.5rem)) !important;
+    right: 0 !important;
+  }
+
+  /* Footer */
+  .footer-grid,
+  .footer-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+  }
+
+  .footer-grid > div:first-child,
+  .footer-grid-5 > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .site-footer {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* ==========================================================================
+   4. SMALL PHONES BREAKPOINT (<= 420px) — 320px–420px SCREENS
+   ========================================================================== */
+@media (max-width: 420px) {
+  .wrap {
+    width: calc(100% - 20px);
+  }
+
+  body {
+    font-size: 0.9rem;
+  }
+
+  .site-header .brand {
+    font-size: 0.98rem !important;
+  }
+
+  .site-header .nav-actions .button,
+  .site-header .nav-book {
+    font-size: 0.74rem !important;
+    padding: 0.38rem 0.56rem !important;
+  }
+
+  .slot-grid,
+  .my-services-stats,
+  .staff-settlement-strip,
+  .before-after-grid,
+  .staff-area-checks,
+  .footer-grid,
+  .footer-grid-5 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .metrics-grid,
+  .metrics-grid-6,
+  .staff-portal-wrap .metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .studio-hero-actions .button,
+  .subhero-buttons .button,
+  .booking-form-footer .button,
+  .my-service-btn-stack .button,
+  .missing-page .button {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+
+/* ==========================================================================
+   5. STAFF ACCEPTANCE CARD (TRACK PAGE) & INCOMING REQUESTS (STAFF PORTAL)
+   ========================================================================== */
+.staff-accepted-card {
+  margin-top: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.08);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.staff-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.staff-phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.staff-incoming-section {
+  display: grid;
+  gap: 0.85rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.staff-incoming-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.25rem;
+  color: var(--warn, #b45309);
+}
+
+.staff-incoming-head p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.staff-request-card {
+  border-left: 4px solid var(--warn, #d97706) !important;
+}
+
+@media (max-width: 640px) {
+  .staff-contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .staff-contact-row .button {
+    width: 100%;
+  }
+}

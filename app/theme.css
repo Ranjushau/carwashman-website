@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light;
+  --paper: #eaf5fc;
+  --ink: #102c42;
+  --sub: #365568;
+  --forest: #145477;
+  --focus: #1479a3;
+  --surface: #fbfeff;
+  --tint: #e8f5fb;
+  --glass: #f6fdffdf;
+  --field: #f7fcff;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23365568' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --line: #a9cbdc;
+  --line-strong: #789eb5;
+  --action: #164a72;
+  --action-hover: #103b60;
+  --accent: #b8ebfb;
+  --accent-hover: #d4f8ff;
+  --on-accent: #0a3048;
+  --icon-ink: #155a7f;
+  --icon-bg: #e1f3fa;
+  --hero-ink: #075982;
+  --success: #21634f;
+  --success-bg: #e0f4ec;
+  --warning: #674818;
+  --warning-bg: #fff1cf;
+  --danger: #8b3039;
+  --danger-bg: #ffedef;
+  --inverse: #fbfdff;
+  --inverse-sub: #d7e8f1;
+  --inverse-line: #6e8da5;
+  --inverse-bg: #0e2944;
+  --inverse-panel: linear-gradient(138deg, #174362, #0a2744 73%);
+  --sky: radial-gradient(ellipse at 16% 19%, #d9f3ee 0%, transparent 52%),
+    radial-gradient(ellipse at 79% 31%, #cde7ff 0%, transparent 58%),
+    linear-gradient(159deg, #f8fcfb 2%, #eff7ff 43%, #dde9fb 100%);
+  --aurora: radial-gradient(ellipse at 18% 33%, #d2eee6 0%, transparent 58%),
+    radial-gradient(ellipse at 88% 67%, #bddaf9 0%, transparent 58%),
+    linear-gradient(152deg, transparent 31%, #fff7 44%, #a7d9fa33 51%, transparent 68%);
+  --grid-ink: #4d94b9;
+  --grid-opacity: .13;
+  --section-wash: linear-gradient(146deg, #f8fdffbd, #d7edf9aa 56%, #e7f4ffb8);
+  --section-mist: linear-gradient(123deg, #e4f5f0ae, #edf7ff9c 66%);
+  --panel: linear-gradient(143deg, #fcfeff, #eaf7fd 88%);
+  --panel-strong: radial-gradient(ellipse at 87% 0%, #d3f4f8, #f3fbff 63%);
+  --spotlight: #5bc9ed40;
+  --edge-light: #238eb5ba;
+  --shadow: 0 14px 38px #25547813;
+  --lift-shadow: 0 24px 55px #234d7334;
+  --heading: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #071324;
+  --ink: #fff;
+  --sub: #e0edf7;
+  --forest: #f2fbff;
+  --focus: #7eddfb;
+  --surface: #11283f;
+  --tint: #173450;
+  --glass: #061424ec;
+  --field: #0c1e33;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23e0edf7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --line: #395571;
+  --line-strong: #728ca8;
+  --action: #176398;
+  --action-hover: #176eaa;
+  --accent: #0c658b;
+  --accent-hover: #0d7198;
+  --on-accent: #fff;
+  --icon-ink: #c7f3ff;
+  --icon-bg: #153857;
+  --hero-ink: #fff;
+  --success: #f0fff9;
+  --success-bg: #1c4948;
+  --warning: #fff6e4;
+  --warning-bg: #593e1d;
+  --danger: #fff0f3;
+  --danger-bg: #542737;
+  --inverse-line: #567894;
+  --inverse-bg: #07182a;
+  --inverse-panel: linear-gradient(138deg, #142f4a, #071b31 73%);
+  --sky: radial-gradient(ellipse at 81% 78%, #103861 0%, transparent 57%),
+    radial-gradient(ellipse at 11% 100%, #0b2544 0%, transparent 63%),
+    linear-gradient(180deg, #030911 0%, #071627 58%, #092541 100%);
+  --aurora: radial-gradient(ellipse at 85% 75%, #144978a0 0%, transparent 58%),
+    radial-gradient(ellipse at 28% 78%, #0a304a70 0%, transparent 63%),
+    linear-gradient(153deg, transparent 34%, #20647e1c 48%, transparent 64%);
+  --grid-ink: #5a9dd0;
+  --grid-opacity: .23;
+  --section-wash: linear-gradient(152deg, #0e2339f5, #081827d9 58%, #102b47d9);
+  --section-mist: linear-gradient(132deg, #0d2236c7, #102f4ccb);
+  --panel: linear-gradient(140deg, #142d47, #0c1e33 81%);
+  --panel-strong: radial-gradient(ellipse at 90% 2%, #153f5b, #0d243b 76%);
+  --spotlight: #35bbeb38;
+  --edge-light: #73defada;
+  --shadow: 0 16px 45px #00040d52;
+  --lift-shadow: 0 24px 60px #00050fc2;
+}
+
+/* Layered Aurora and Grid Motion accents adapted for the two site palettes. */
+.site-atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--sky);
+}
+.site-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: -18% -11% -12%;
+  background: var(--aurora);
+}
+.site-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 2% -3% 7% 40%;
+  opacity: var(--grid-opacity);
+  background-image: linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px),
+    linear-gradient(var(--grid-ink) 1px, transparent 1px);
+  background-size: clamp(23px, 3.2vw, 55px) clamp(23px, 3.2vw, 55px);
+  mask-image: radial-gradient(ellipse at 75% 53%, #000 0%, #0009 36%, transparent 73%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-atmosphere::before { animation: aurora-drift 4.5s cubic-bezier(.18,.55,.2,1) both; }
+  .site-atmosphere::after { animation: sky-grid-entry 1.25s ease-out both; }
+}
+@keyframes aurora-drift { from { transform: translate(-4%, -4%) scale(1.06); opacity: .44; } to { transform: none; opacity: 1; } }
+@keyframes sky-grid-entry { from { transform: translateY(15px); opacity: 0; } to { transform: none; opacity: var(--grid-opacity); } }
+
+.theme-toggle { position: relative; flex: 0 0 auto; }
+.theme-toggle svg { grid-area: 1 / 1; transition: transform .35s ease, opacity .24s ease; }
+.theme-sun { opacity: 0; transform: scale(.5) rotate(-52deg); }
+:root[data-theme="dark"] .theme-sun { opacity: 1; transform: none; }
+:root[data-theme="dark"] .theme-moon { opacity: 0; transform: scale(.5) rotate(52deg); }

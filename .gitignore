@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+.DS_Store
+
+# Backend runtime data: password hash, staff KYC (Aadhaar/phone/email),
+# session tokens, bookings and bills. Must never be committed or shared.
+data/
+

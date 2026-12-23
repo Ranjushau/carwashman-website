@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /staff/
+
+# TODO: replace with your real production domain before you deploy
+Sitemap: https://www.carwashman.example/sitemap.xml

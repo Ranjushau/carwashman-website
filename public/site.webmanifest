@@ -1,0 +1,12 @@
+{
+  "name": "CarWashMan",
+  "short_name": "CarWashMan",
+  "description": "Doorstep vehicle wash where you park — book, track and pay for car, bike and three-wheeler washes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "/icon.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
